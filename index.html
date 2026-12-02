@@ -14,26 +14,28 @@ p,li{color:var(--ink)} .muted{color:var(--muted);font-size:15px}
 ul{padding-left:1.1em} li{margin:4px 0}
 a{color:var(--rose)} hr{border:none;border-top:1px solid var(--line);margin:56px 0}
 </style></head><body><main><div class="mast"><div class="kicker">容光 · 隐私政策</div><h1>容光隐私政策</h1>
-<p class="muted">生效日期：2026 年 11 月 14 日</p>
+<p class="muted">生效日期：2026 年 12 月 2 日</p>
 <p class="muted">开发者：Yves Zhou · 联系方式：missionary1802@gmail.com</p>
 </div><h2>一句话版本</h2>
 <p>容光的所有分析都在你的 iPhone 上完成。我们没有服务器，App 不联网，不收集、不上传、不出售你的任何数据，也没有广告和统计工具。</p>
+<h2 id="face-data">面部数据（原深感 / TrueDepth）</h2>
+<p>这一节完整说明容光怎样使用原深感摄像头（TrueDepth）读取的面部数据。</p>
+<ul>
+<li><b>读取什么</b>：在带原深感摄像头的 iPhone 上使用「扫脸」「试妆」「未来的我」时，容光使用苹果 ARKit 的脸部追踪。每一帧画面，App 读取：3D 脸部网格（脸部表面约 1,220 个点的位置）、头部的位置和朝向、ARKit 估计的环境亮度。App 不读取 ARKit 的表情系数（blend shapes），也不读取深度图。另外，苹果的 Vision 会在相机画面里找出眼睛、眉毛、鼻子、嘴唇和下颌线的 2D 位置。</li>
+<li><b>用来做什么</b>：只用于：① 引导扫描（你的头转向哪边、光线够不够亮）；② 量出脸长和额头、颧骨、下颌的宽度，据此判断脸型；③ 把虚拟妆容画在实时画面上；④ 从照片估算美妆用的皮肤状态参考和肤色。面部数据不用于识别你是谁、不用于解锁或身份验证、不用于广告或营销，也不用于建立用户画像。</li>
+<li><b>在哪里处理</b>：全部在你的 iPhone 上。容光没有服务器，不发起任何网络请求，也没有任何第三方 SDK，所以面部数据不会发给我们或任何人，不与任何第三方共享。</li>
+<li><b>保存什么</b>：每完成一次扫脸，App 在自己的存储空间里（开启 iOS 数据保护）保存：一张扫脸时的照片；一条记录，包括日期、脸型、是否 3D 扫描、从 3D 网格算出的 4 个尺寸（脸长、额头宽、颧骨宽、下颌宽）、Vision 给出的 2D 五官位置、五官比例、皮肤状态读数和肤色。如果你在「试妆」里点保存（书签按钮），还会保存这套妆的色号和一张上妆后的照片。除此之外什么都不保存。</li>
+<li><b>从不保存</b>：原始 3D 脸部网格、头部位置、深度数据，以及实时相机画面（你自己点保存或拍照的那一张除外）。刚扫完时结果页显示的 3D 网格只在内存里，离开结果页或开始新的扫描时就丢弃。</li>
+<li><b>本机 AI</b>：在支持 Apple 智能的 iPhone 上，扫脸结果（脸型、皮肤读数和肤色；不含照片和网格）会交给 iPhone 本机的 Apple 大模型写建议，同样不离开你的手机。</li>
+<li><b>保存多久、怎么删除</b>：保存的扫脸和妆容一直留到你删除为止。删一次扫脸：「全部记录」里左滑；删一套妆：在「今天」里长按它；全部删除：设置 →「删除全部记录和照片」；删除 App 会删掉它的全部数据。如果你用 iCloud 或电脑备份 iPhone，iOS 会把这些数据放进你自己的加密备份里，我们无法访问。App 里的「隐私账本」（设置 → 隐私账本）会显示现在存了什么。</li>
+</ul>
 <h2>1. 我们处理哪些数据、怎么用</h2>
 <h3>1.1 相机画面和脸部数据</h3>
-<ul>
-<li><b>用到什么</b>：你在「扫脸」「试妆」「未来的我」里打开前置摄像头时，App 会实时处理画面：用苹果的 ARKit 追踪脸部的 3D 形状和头部朝向（需要原深感摄像头），用苹果的 Vision 找出眼睛、眉毛、鼻子、嘴唇和脸部轮廓的位置。</li>
-<li><b>用来做什么</b>：引导你转头完成扫描；从脸部 3D 形状算出脸型；估算皮肤状态（泛红、出油、肤色不均、黑眼圈、粗糙、痘痘黑头）和肤色；把口红、粉底等画在画面上；做「未来的我」的效果示意。</li>
-<li><b>不用来做什么</b>：不用于识别你是谁，不用于解锁或身份验证，不用于广告或营销，不交给任何第三方。</li>
-<li><b>存下来什么</b>：每完成一次扫脸，在 App 自己的存储空间里保存：</li>
-<li>一张扫脸时的照片；</li>
-<li>一条记录：时间、脸型、是否 3D 扫描、从 3D 形状算出的 4 个宽度数值（脸长、额头宽、颧骨宽、下颌宽）、五官在照片上的位置坐标、五官比例、皮肤状态数值和肤色。</li>
-<li><b>不保存</b>原始的 3D 脸部网格，也不保存试妆和「未来的我」的实时画面。</li>
-<li>文件开启了 iOS 的数据保护：手机锁屏时加密，解锁后才能读取。</li>
-</ul>
+<p>见上面「<a href="#face-data">面部数据（原深感 / TrueDepth）</a>」一节。</p>
 <h3>1.2 相册照片</h3>
 <ul>
 <li>只有你主动从相册选照片时，App 才能看到你选的那一张（使用系统照片选择器，App 看不到你的其他照片）。</li>
-<li>在「扫脸」里选的照片会作为这次扫脸的照片保存（见 1.1）；在「试妆」「未来的我」里选的照片只在当时处理，不保存。</li>
+<li>在「扫脸」里选的照片会作为这次扫脸的照片保存；在「试妆」「未来的我」里选的照片只在当时处理，不保存（除非你在「试妆」里点保存，这时保存一张上妆后的照片）。</li>
 <li>你点「拍照」后选择「存到相册」时，App 只往相册<b>添加</b>这一张图，不读取你的相册。</li>
 </ul>
 <h3>1.3 「健康」数据（可选）</h3>
@@ -92,10 +94,19 @@ a{color:var(--rose)} hr{border:none;border-top:1px solid var(--line);margin:56px
 <p>missionary1802@gmail.com</p>
 <hr>
 <h1>Rongguang Privacy Policy</h1>
-<p>Effective date: 14 November 2026 · Developer: Yves Zhou · Contact: missionary1802@gmail.com</p>
+<p>Effective date: 2 December 2026 · Developer: Yves Zhou · Contact: missionary1802@gmail.com</p>
 <p><b>In short:</b> everything Rongguang does happens on your iPhone. We have no server, the app makes no network requests, and we do not collect, upload or sell any of your data. There are no ads or analytics.</p>
-<p>1. <b>Camera and face data.</b> When you use Scan, Try On or Future Me, the app processes the front camera image in real time. It uses Apple ARKit face tracking (3D face shape and head pose, on TrueDepth devices) and Apple Vision face landmarks. This is used only to guide the scan, estimate face shape, estimate skin readings and skin tone, draw virtual makeup, and render the Future Me illustration. It is never used to identify or authenticate you, for advertising or marketing, or shared with anyone. For each completed scan the app stores, in its own container on your device with iOS Data Protection: one photo, and a record with the date, face shape, four face-width values derived from the 3D shape, 2D landmark positions, proportions, skin readings and skin tone. The raw 3D face mesh and live try-on frames are not stored.</p>
-<p>2. <b>Photos.</b> The app only sees the photo you pick with the system photo picker. A photo picked in Scan is stored as that scan's photo; photos picked in Try On or Future Me are not stored. When you save a captured image, the app only adds that image to your library.</p>
+<h2 id="face-data-en">Face Data (TrueDepth)</h2>
+<p>This section fully explains how Rongguang uses face data from the TrueDepth camera.</p>
+<p><b>What we read.</b> When you use Scan, Try On or Future Me on an iPhone with a TrueDepth camera, Rongguang uses Apple's ARKit face tracking. For each camera frame the app reads: the 3D face mesh (the positions of about 1,220 points on the face surface), the position and direction of your head, and ARKit's estimate of how bright the room is. The app does not read ARKit's facial-expression values (blend shapes) or the depth map. Separately, Apple's Vision framework finds the 2D positions of your eyes, brows, nose, lips and jawline in the camera image.</p>
+<p><b>What we use it for.</b> Only to (1) guide the scan (which way your head is turned and whether the light is bright enough), (2) measure face length and the width of your forehead, cheekbones and jaw, and work out your face shape from them, (3) place virtual makeup on the live image, and (4) estimate cosmetic skin readings and skin tone from the photo. Face data is never used to identify or authenticate you, for advertising or marketing, or to build a profile.</p>
+<p><b>Where it is processed.</b> Entirely on your iPhone. Rongguang has no servers, makes no network requests and contains no third-party SDKs, so face data is never sent to us or anyone else and is not shared with any third party.</p>
+<p><b>What is kept.</b> For each completed scan the app saves, in its own storage on your iPhone protected by iOS Data Protection: one photo from the scan, and a record with the date, the face shape, whether it was a 3D scan, the four measurements (length, forehead, cheekbone and jaw width) derived from the 3D mesh, the 2D landmark positions from Vision, face proportions, and the skin readings and skin tone. If you tap Save (the bookmark) in Try On, the app also saves that look's shades and a photo of the made-up face. Nothing else is kept.</p>
+<p><b>What is never kept.</b> The raw 3D face mesh, the head position, depth data, and live camera frames (except a photo you choose to save or capture yourself). The 3D mesh shown on the result screen right after a scan is held in memory only and is discarded when you leave that screen or start a new scan.</p>
+<p><b>On-device AI.</b> On iPhones with Apple Intelligence, your scan results (face shape, skin readings and skin tone; not photos or the mesh) are given to Apple's on-device model to write advice. This also stays on your iPhone.</p>
+<p><b>Retention and deletion.</b> Saved scans and looks are kept until you delete them. Delete one scan by swiping it in All scans; delete one look by touching and holding it on Today; delete everything in Settings &gt; Delete all scans and photos; deleting the app deletes all of its data. If you back up your iPhone to iCloud or a computer, iOS includes this data in your own encrypted backup, which we cannot access. The in-app Privacy Ledger (Settings &gt; Privacy Ledger) shows what is currently stored.</p>
+<p>1. <b>Camera and face data.</b> See the section "<a href="#face-data-en">Face Data (TrueDepth)</a>" above.</p>
+<p>2. <b>Photos.</b> The app only sees the photo you pick with the system photo picker. A photo picked in Scan is stored as that scan's photo; photos picked in Try On or Future Me are not stored, unless you tap Save in Try On, which saves one photo of the made-up face. When you save a captured image, the app only adds that image to your library.</p>
 <p>3. <b>Health (optional).</b> With your permission the app reads sleep, dietary water and step count. It never writes to Health, never stores health data, never uses it for advertising and never shares it. You can turn this off in the Health app.</p>
 <p>4. <b>Apple Intelligence.</b> On supported devices, your scan results, preference and the Health data above are given to Apple's on-device model to write advice. This stays on your iPhone.</p>
 <p>5. <b>Siri.</b> "Rongguang skin score" reads your latest record on the device and gives Siri one sentence to speak. Apple's privacy policy applies to Siri itself.</p>
